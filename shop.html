@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop | KS Fashion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#111827',
+                        accent: '#D4AF37',
+                        light: '#f9fafb',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased flex flex-col min-h-screen">
+    <!-- Preloader -->
+    <div id="loader"><div class="loader-spinner"></div></div>
+
+    <!-- Navigation -->
+    <nav class="glass sticky top-0 z-50 border-b border-gray-100 bg-white/90">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex items-center">
+                    <a href="index.html" class="flex items-center gap-2 group">
+                        <div class="bg-primary text-white w-10 h-10 flex text-lg items-center justify-center font-bold tracking-wider rounded group-hover:bg-accent transition duration-300">KS</div>
+                        <span class="text-2xl font-bold tracking-tight text-primary uppercase serif-font group-hover:text-accent transition duration-300">Fashion</span>
+                    </a>
+                </div>
+                <div class="hidden md:flex space-x-10 items-center">
+                    <a href="index.html" class="text-gray-600 hover:text-accent font-medium tracking-wide transition duration-300">Home</a>
+                    <a href="shop.html" class="text-accent font-semibold tracking-wide border-b-2 border-accent pb-1">Shop</a>
+                    <a href="about.html" class="text-gray-600 hover:text-accent font-medium tracking-wide transition duration-300">About</a>
+                    <a href="contact.html" class="text-gray-600 hover:text-accent font-medium tracking-wide transition duration-300">Contact</a>
+                </div>
+                <div class="hidden md:flex items-center space-x-6">
+                    <button class="text-gray-800 hover:text-accent transition duration-300 relative group">
+                        <i class="fa-solid fa-bag-shopping text-xl"></i>
+                        <span class="absolute -top-2 -right-2 bg-accent text-primary text-[10px] rounded-full h-5 w-5 flex items-center justify-center font-bold cart-count">0</span>
+                    </button>
+                </div>
+                <!-- Mobile button -->
+                <div class="md:hidden flex items-center space-x-4">
+                    <button class="text-gray-800 hover:text-accent transition duration-300 relative">
+                        <i class="fa-solid fa-bag-shopping text-xl"></i>
+                        <span class="absolute -top-2 -right-2 bg-accent text-primary text-[10px] rounded-full h-4 w-4 flex items-center justify-center font-bold cart-count">0</span>
+                    </button>
+                    <button id="mobile-menu-btn" class="text-gray-800 focus:outline-none p-2"><i class="fa-solid fa-bars text-2xl"></i></button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 absolute w-full left-0 z-40">
+            <div class="px-4 py-6 space-y-4">
+                <a href="index.html" class="block text-lg font-medium text-gray-600 pl-4 py-2 hover:text-accent transition">Home</a>
+                <a href="shop.html" class="block text-lg font-semibold text-accent border-l-4 border-accent pl-3">Shop</a>
+                <a href="about.html" class="block text-lg font-medium text-gray-600 pl-4 py-2 hover:text-accent transition">About</a>
+                <a href="contact.html" class="block text-lg font-medium text-gray-600 pl-4 py-2 hover:text-accent transition">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="bg-gray-900 py-16 w-full relative overflow-hidden">
+        <div class="absolute inset-0 bg-black/60 z-10"></div>
+        <img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?q=80&w=2070&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover" alt="Shop header">
+        <div class="max-w-7xl mx-auto px-4 z-20 relative text-center">
+            <h1 class="text-4xl md:text-5xl font-bold text-white serif-font mb-4">Our Collection</h1>
+            <p class="text-gray-300 max-w-2xl mx-auto">Explore our premium range of clothing curated for the modern lifestyle.</p>
+        </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 flex flex-col md:flex-row gap-8">
+        <!-- Sidebar Filter -->
+        <div class="w-full md:w-1/4">
+            <div class="bg-white p-6 rounded-md shadow-sm border border-gray-100 animate-on-scroll sticky top-28">
+                <h3 class="text-xl font-bold serif-font mb-6 border-b pb-2">Categories</h3>
+                <ul class="space-y-3 mb-8 text-gray-600">
+                    <li><label class="flex items-center gap-2 cursor-pointer hover:text-accent"><input type="checkbox" checked class="accent-accent"> All Products</label></li>
+                    <li><label class="flex items-center gap-2 cursor-pointer hover:text-accent"><input type="checkbox" class="accent-accent"> Men's Wear</label></li>
+                    <li><label class="flex items-center gap-2 cursor-pointer hover:text-accent"><input type="checkbox" class="accent-accent"> Women's Wear</label></li>
+                    <li><label class="flex items-center gap-2 cursor-pointer hover:text-accent"><input type="checkbox" class="accent-accent"> Accessories</label></li>
+                </ul>
+
+                <h3 class="text-xl font-bold serif-font mb-6 border-b pb-2">Price</h3>
+                <input type="range" min="0" max="25000" class="w-full accent-accent mb-2">
+                <div class="flex justify-between text-sm text-gray-500 font-medium">
+                    <span>Rs. 0</span><span>Rs. 25,000+</span>
+                </div>
+                
+                <button class="w-full bg-primary text-white py-3 mt-8 hover:bg-accent transition font-bold uppercase tracking-wide text-sm rounded-sm">Apply Filter</button>
+            </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="w-full md:w-3/4">
+            <div class="flex justify-between items-center mb-8 bg-white p-4 rounded-md shadow-sm border border-gray-100">
+                <p class="text-sm text-gray-500">Showing <span class="font-bold text-gray-900">1-6</span> of 24 results</p>
+                <select class="border border-gray-300 p-2 text-sm rounded bg-white outline-none focus:border-accent">
+                    <option>Default Sorting</option>
+                    <option>Sort by Popularity</option>
+                    <option>Sort by Latest</option>
+                    <option>Price: Low to High</option>
+                    <option>Price: High to Low</option>
+                </select>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Shop items -->
+                <script>
+                    const products = [
+                        {name: "Classic White Formal Shirt", price: "4,500.00", img: "https://images.unsplash.com/photo-1596755094514-f87e32f85e2c?q=80&w=1888&auto=format&fit=crop"},
+                        {name: "Premium Leather Jacket", price: "12,750.00", img: "https://images.unsplash.com/photo-1551028719-00167b16eac5?q=80&w=1935&auto=format&fit=crop", sale: true, old: "15,000.00"},
+                        {name: "Autumn Trench Coat Women", price: "18,500.00", img: "https://images.unsplash.com/photo-1584273143981-41c073dfe8f8?q=80&w=1887&auto=format&fit=crop"},
+                        {name: "Midnight Blue Evening Dress", price: "8,900.00", img: "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?q=80&w=1780&auto=format&fit=crop", hot: true},
+                        {name: "Casual Denim Shirt", price: "3,800.00", img: "https://images.unsplash.com/photo-1604695573706-53170668f6a6?q=80&w=1887&auto=format&fit=crop"},
+                        {name: "Summer Floral Dress", price: "5,200.00", img: "https://images.unsplash.com/photo-1515347619152-19c2ef13715c?q=80&w=2070&auto=format&fit=crop"}
+                    ];
+
+                    products.forEach((p, i) => {
+                        let badge = '';
+                        if (p.sale) badge = `<span class="absolute top-4 left-4 bg-[#ff4d4f] text-white text-xs font-bold px-3 py-1 z-10 uppercase tracking-wider">Sale</span>`;
+                        else if (p.hot) badge = `<span class="absolute top-4 left-4 bg-primary text-white text-xs font-bold px-3 py-1 z-10 uppercase tracking-wider">Hot</span>`;
+
+                        let priceHTML = p.sale 
+                            ? `<p class="text-gray-400 line-through text-sm inline mr-2">Rs. ${p.old}</p> <p class="text-[#ff4d4f] font-semibold text-lg inline">Rs. ${p.price}</p>`
+                            : `<p class="text-primary font-semibold text-lg">Rs. ${p.price}</p>`;
+
+                        document.write(`
+                        <div class="group animate-on-scroll" style="animation-delay: ${i*0.1}s">
+                            <div class="relative overflow-hidden mb-5 bg-gray-100 aspect-[3/4] rounded-sm">
+                                ${badge}
+                                <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover object-center img-zoom">
+                                <div class="absolute bottom-0 left-0 w-full p-4 transform translate-y-full group-hover:translate-y-0 transition-all duration-300 bg-gradient-to-t from-black/60 to-transparent flex justify-center gap-3">
+                                    <button class="add-to-cart bg-white text-primary w-full py-3 font-bold text-sm tracking-wide shadow-lg hover:bg-accent hover:text-white transition duration-200">ADD TO CART</button>
+                                </div>
+                            </div>
+                            <div class="text-center px-2">
+                                <h3 class="text-lg font-medium text-gray-900 mb-1 leading-snug"><a href="#" class="hover:text-accent transition">${p.name}</a></h3>
+                                <div class="flex items-center justify-center gap-1">${priceHTML}</div>
+                            </div>
+                        </div>
+                        `);
+                    });
+                </script>
+            </div>
+            
+            <!-- Pagination -->
+            <div class="flex justify-center mt-12 gap-2">
+                <button class="w-10 h-10 border border-gray-300 text-gray-500 hover:bg-accent hover:text-white hover:border-accent transition flex items-center justify-center rounded"><i class="fa-solid fa-angle-left"></i></button>
+                <button class="w-10 h-10 bg-primary text-white font-bold flex items-center justify-center rounded">1</button>
+                <button class="w-10 h-10 border border-gray-300 text-gray-700 hover:bg-accent hover:text-white hover:border-accent font-bold transition flex items-center justify-center rounded">2</button>
+                <button class="w-10 h-10 border border-gray-300 text-gray-700 hover:bg-accent hover:text-white hover:border-accent font-bold transition flex items-center justify-center rounded">3</button>
+                <button class="w-10 h-10 border border-gray-300 text-gray-500 hover:bg-accent hover:text-white hover:border-accent transition flex items-center justify-center rounded"><i class="fa-solid fa-angle-right"></i></button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
